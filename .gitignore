@@ -1,0 +1,41 @@
+# Исходные выгрузки пациентов и персональные данные (152-ФЗ)
+anonymized/
+*.xls
+*.xlsx
+!analytics/clinic_analytics_report.xlsx
+
+# Базы данных (не хранить ПДн в Git)
+databases/*.db
+databases/*.db-wal
+databases/*.db-shm
+databases/*.duckdb
+databases/*.duckdb.wal
+test_branch/databases/*.db
+test_branch/databases/*.db-wal
+test_branch/databases/*.db-shm
+etl/databases/
+
+# Сборка фронтенда и релизные архивы
+node_modules/
+dist/
+release/
+*.zip
+
+# Секреты, ключи и окружение
+.env
+.env.*
+*.key
+*.pem
+*.crt
+secrets/
+
+# Обученные веса моделей и временные артефакты
+models/*.pt
+data/parse_errors.json
+data/.matplotlib/
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+.vscode/
+.idea/
