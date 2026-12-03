@@ -22,6 +22,13 @@ def run_analytics():
     os.makedirs(charts_dir, exist_ok=True)
     db_path = os.path.join(PROJECT_ROOT, "databases", "crm.db")
     con = sqlite3.connect(f"file:{db_path}?mode=ro", uri=True)
+    try:
+        _run_analytics_with_con(con, charts_dir)
+    finally:
+        con.close()
+
+
+def _run_analytics_with_con(con: sqlite3.Connection, charts_dir: str):
 
     print("=" * 70)
     print(" 📊 АНАЛИТИЧЕСКИЙ ОТЧЕТ ДЛЯ ЗАЩИТЫ В ЖЮРИ: КЛИНИКА «ИЛЬФА»")
@@ -157,10 +164,9 @@ def run_analytics():
         df_segments.to_excel(writer, sheet_name="Сегменты LTV", index=False)
         df_abutments.to_excel(writer, sheet_name="Формирователи без коронок", index=False)
         df_hygiene_due.to_excel(writer, sheet_name="Просроченная гигиена", index=False)
-        df_roi.to_excel(writer, sheet_name="Расчет выручки для жюри", index=False)
+        df_roi.to_excel(writer, sheet_name="Потенциал возврата", index=False)
 
     print(f"\n[+] Полный Excel-отчет сохранен в: {excel_path}")
-    con.close()
 
 
 if __name__ == "__main__":
